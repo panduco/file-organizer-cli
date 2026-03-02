@@ -4,11 +4,15 @@ from pathlib import Path
 
 # Define the rules: Folder Name -> Extensions
 RULES = {
-    "Images": [".jpg", ".jpeg", ".png", ".gif"],
-    "Documents": [".pdf", ".docx", ".txt", ".xlsx"],
-    "Code": [".py", ".js", ".html", ".css"],
-    "Data": [".csv", ".json", ".xml"],
-    "Archives": [".zip", ".tar", ".gz"]
+    "Images": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".svg", ".webp", ".tiff", ".ico"],
+    "Documents": [".pdf", ".docx", ".doc", ".txt", ".xlsx", ".xls", ".pptx", ".ppt", ".rtf", ".odt"],
+    "Code": [".py", ".js", ".html", ".css", ".cpp", ".c", ".java", ".php", ".sh", ".swift", ".go"],
+    "Data": [".csv", ".json", ".xml", ".sql", ".db", ".yaml", ".tsv"],
+    "Archives": [".zip", ".tar", ".gz", ".rar", ".7z", ".iso", ".bz2"],
+    "Audio": [".mp3", ".wav", ".aac", ".flac", ".ogg", ".m4a", ".wma"],
+    "Video": [".mp4", ".mkv", ".mov", ".avi", ".flv", ".wmv", ".webm"],
+    "Executables": [".exe", ".msi", ".bin", ".dmg", ".apk", ".bat"],
+    "Fonts": [".ttf", ".otf", ".woff", ".woff2", ".fnt"]
 }
 
 def organize_folder(folder_path, dry_run=True):
@@ -35,17 +39,13 @@ def organize_folder(folder_path, dry_run=True):
             ext = item.suffix.lower()
             
             # 3. Find matching rule
-            destination_folder = None
+            destination_folder = "Other"  # Default folder if no match
             
             for folder, extensions in RULES.items():
                 if ext in extensions:
                     destination_folder = folder
                     break
-            
-            # If no rule matches, skip or put in 'Other'
-            if not destination_folder:
-                continue 
-
+                
             # 4. Define destination
             dest_dir = target_path / destination_folder
             
